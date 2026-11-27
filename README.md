@@ -16,7 +16,7 @@
 
 ## Overview
 
-Open Stacks to see which services are online, check why a container stopped, or pull up a shell. You can keep your Komodo, Portainer, Docker API, and SSH connections on one dashboard.
+Open Stacks to see which services are online, check why a container stopped, or pull up a shell. You can keep your Komodo, Portainer, Docker API, SSH, and NPMplus connections on one dashboard.
 
 You’ll need **Android 12 or later**. Your phone connects straight to the addresses you enter, over your local network, a VPN, or a reverse proxy. There’s no Stacks account to set up.
 
@@ -41,6 +41,7 @@ You’ll need **Android 12 or later**. Your phone connects straight to the addre
 | **Portainer** | One connection covers the environments managed by that Portainer instance. |
 | **Docker API** | Add each Docker engine separately. You can pair each engine with one SSH connection for host files and a host shell. |
 | **SSH Connection** | Add each host separately to use its shell and manage Docker and Compose. |
+| **NPMplus** | Connect to each NPMplus admin endpoint to manage proxy hosts, certificates, and the default unknown host. |
 
 What you can do on a particular server depends on your account permissions and the files it can access.
 
@@ -64,6 +65,14 @@ Pick an environment to see its stacks and available CPU, memory, and container i
 - On a Git-backed stack, tap refresh in **Compose** to compare the main file with the deployed copy. The read-only preview lets you see what’s upstream without redeploying. Older private repositories may ask for Git credentials for that check.
 - Use **Pull Image & Redeploy** to pull images and recreate services, or **Delete Stack** to remove a stack.
 - Start, stop, or restart containers, open their logs or terminals, view Docker events, manage registries and Git credentials, and browse or prune images.
+
+### NPMplus
+
+- **Hosts** lets you add, edit, and delete proxy hosts and select a TLS certificate for each host.
+- **Certificates** lets you issue or renew a Let's Encrypt certificate, add or replace a custom PEM certificate, and delete certificates. Let's Encrypt issuance uses HTTP validation. For a custom TLS certificate, enter the full chain and matching PEM private key.
+- **Settings** shows the signed-in profile, resource counts, and existing redirects. Under **Default Unknown Host**, tap **Edit** to choose what NPMplus serves for unmatched domains.
+
+The tabs are read-only. Pull down in any tab to refresh.
 
 ### Docker API
 
@@ -91,11 +100,15 @@ For both Docker API and SSH, **Delete Stack** removes the project’s containers
 - To change your terminal shortcuts, open **Settings > Quick Commands** or scroll to the end of the terminal shortcuts and tap the pencil. Put one command on each line and tap **Save**. Tap a shortcut in the terminal to run it.
 - In **Settings**, pick Light or Dark mode or export and import a JSON settings backup. Check **About** for your app version, **Credits** for project links, and **Feedback & Support** to report a problem or suggest a feature.
 
+### SSH host access for Komodo and Portainer
+
+Open your service, select the **Servers** tab, and choose **Add SSH Host** on the server or environment card. Enter that host’s SSH endpoint and credentials, then verify its host key fingerprint before saving. Use **Host Terminal** on the same card to run host commands, including Docker commands if your SSH account has permission. Use **Edit SSH Host** to change the connection.
+
 ### Premium Access
 
-Open **Settings > Premium Access > Get Premium Access** to see available Google Play plans in the app. Select a plan to open Google Play checkout. If you’ve already purchased, use **Restore purchases** with the Google Play account you used to buy it.
+Premium is currently active for everyone.
 
-Premium unlocks custom terminal shortcuts, Compose and environment editing in Table mode, YAML formatting in Raw mode, adding registries and Git providers in Komodo and Portainer, and SSH host access for Docker API connections. You can still edit Compose and environment files in Raw mode wherever your connection supports it. Built-in terminal shortcuts and standalone SSH connections are available without Premium.
+Premium unlocks custom terminal shortcuts, Compose and environment editing in Table mode, YAML formatting in Raw mode, adding registries and Git providers in Komodo and Portainer, and SSH host access for Docker API connections, Komodo servers, and Portainer environments. You can still edit Compose and environment files in Raw mode wherever your connection supports it. Built-in terminal shortcuts and standalone SSH connections are available without Premium.
 
 Use **Settings > Credentials** with Premium to reveal or update credentials for each saved service, including SSH host access. When adding a service, choose an authentication method and enter the endpoint, then use **Use saved credentials** if a compatible credential is available. Stacks verifies the connection before saving.
 
@@ -122,6 +135,14 @@ In the Compose table, tap the pencil beside a key to rename it. For service, net
 4. If your HTTPS endpoint uses a self-signed or private-CA certificate, enter its verified **Certificate SHA-256 fingerprint** if Android doesn’t already trust it.
 5. Tap **Connect** and allow local network access if prompted.
 
+### Connecting NPMplus
+
+1. Tap **+** and choose **NPMplus**.
+2. Enter a **Server Alias** and the HTTPS URL of your NPMplus admin interface, for example `https://192.168.1.100:81`.
+3. For a self-signed certificate, enter its SHA-256 fingerprint after verifying it against your server.
+4. Enter the email and password for your NPMplus local account. Tap **Connect**, then enter your two-factor code if prompted.
+5. To reconnect after the session expires, tap **Sign in** in the workspace or use the pencil on the service card.
+
 ### Connecting Docker API
 
 1. Make sure your phone can reach the Docker API over a trusted network, VPN, or secured reverse proxy. Use TLS and authentication over untrusted networks.
@@ -136,13 +157,13 @@ In the Compose table, tap the pencil beside a key to rename it. For service, net
 
 #### Adding SSH Host Access to a Docker Engine
 
-1. Open the Docker service’s three-dot menu and choose **Add Host Access**. You can also reach it from **Compose** or **Environment**.
+1. On the Docker service’s **Servers** tab, tap **Add SSH Host** on the server card. You can also use **Add Host Access** in the three-dot menu or from **Compose** or **Environment**.
 2. Enter the **SSH Endpoint**, **Username**, and **Root Directory**. Leave `/srv/stacks` as the root if that’s where you keep your projects.
 3. Choose **Password**, **Private key**, or **No authentication**. Paste a private key or pick a key file, and enter its passphrase if it has one. **No authentication** requires a server that accepts an unauthenticated session or an empty password.
 4. Enter the verified **Host key SHA-256 fingerprint** or compare the fingerprint shown on first connection with your server’s known host key before trusting it.
 5. Tap **Save Host Access**. The SSH account needs to reach the same Docker engine as your API connection and have access to the project files.
 
-Host access is part of that Docker service on the dashboard. Choose **Edit Host Access** in the three-dot menu to change it. If you change the Docker API endpoint, set up host access again for the new engine.
+Host access is part of that Docker service on the dashboard. To change it, choose **Edit SSH Host** on the server card or **Edit Host Access** in the three-dot menu. The server card also offers **Host Terminal** after setup. If you change the Docker API endpoint, set up host access again for the new engine.
 
 ### Connecting SSH
 

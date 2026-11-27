@@ -9,7 +9,7 @@ Stacks ("we," "our," or "us"), developed by **Pradumn Mahanta** (Application ID:
 
 ### 1. Overview & Core Philosophy
 
-Stacks is a native Android management utility for self-hosted container infrastructure (including Komodo, Portainer, Docker API, and SSH connections). Our core privacy philosophy is simple: **we do not collect, harvest, store, transmit, or sell your personal information or telemetry.** Your data, endpoints, server configurations, and credentials remain entirely on your device and your private infrastructure.
+Stacks is a native Android management utility for self-hosted container infrastructure (including Komodo, Portainer, Docker API, SSH, and NPMplus connections). Our core privacy philosophy is simple: **we do not collect, harvest, store, transmit, or sell your personal information or telemetry.** Your data, endpoints, server configurations, and credentials remain entirely on your device and your private infrastructure.
 
 ---
 
