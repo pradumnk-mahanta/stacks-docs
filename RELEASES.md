@@ -4,6 +4,12 @@ All notable changes and releases for Stacks are documented here. Stacks is distr
 
 ---
 
+## [0.1.2] - 2026-11-28
+
+* Added AdGuard Base
+
+---
+
 ## [0.1.1] - 2026-11-27
 
 * Added Support for NPMPlus

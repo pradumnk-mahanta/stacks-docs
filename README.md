@@ -16,7 +16,7 @@
 
 ## Overview
 
-Open Stacks to see which services are online, check why a container stopped, or pull up a shell. You can keep your Komodo, Portainer, Docker API, SSH, and NPMplus connections on one dashboard.
+Open Stacks to see which services are online, check why a container stopped, or pull up a shell. You can keep your Komodo, Portainer, Docker API, SSH, NPMplus, and AdGuard Home connections on one dashboard.
 
 You’ll need **Android 12 or later**. Your phone connects straight to the addresses you enter, over your local network, a VPN, or a reverse proxy. There’s no Stacks account to set up.
 
@@ -42,6 +42,7 @@ You’ll need **Android 12 or later**. Your phone connects straight to the addre
 | **Docker API** | Add each Docker engine separately. You can pair each engine with one SSH connection for host files and a host shell. |
 | **SSH Connection** | Add each host separately to use its shell and manage Docker and Compose. |
 | **NPMplus** | Connect to each NPMplus admin endpoint to manage proxy hosts, certificates, and the default unknown host. |
+| **AdGuard Home** | Connect to each admin endpoint to see DNS activity and manage protection, filters, rewrites, and clients. |
 
 What you can do on a particular server depends on your account permissions and the files it can access.
 
@@ -70,9 +71,15 @@ Pick an environment to see its stacks and available CPU, memory, and container i
 
 - **Hosts** lets you add, edit, and delete proxy hosts and select a TLS certificate for each host.
 - **Certificates** lets you issue or renew a Let's Encrypt certificate, add or replace a custom PEM certificate, and delete certificates. Let's Encrypt issuance uses HTTP validation. For a custom TLS certificate, enter the full chain and matching PEM private key.
-- **Settings** shows the signed-in profile, resource counts, and existing redirects. Under **Default Unknown Host**, tap **Edit** to choose what NPMplus serves for unmatched domains.
+- **Settings** shows the signed-in profile and resource counts. Under **Default Unknown Host**, tap **Edit** to choose what NPMplus serves for unmatched domains.
 
-The tabs are read-only. Pull down in any tab to refresh.
+Pull down in any NPMplus tab to refresh.
+
+### AdGuard Home
+
+- **Statistics** shows aggregate DNS query, filtering, and protection totals alongside average processing time.
+- **Settings > General** shows DNS protection and lets you toggle it or clear the DNS cache. **DNS Settings** lists the full upstream addresses. Tap **Edit** to add, edit, or remove individual upstream servers and change DNSSEC.
+- **Settings > Filter Settings** lets you enable filtering, choose the update interval, manage blocklists and allowlists, and edit custom rules. Scroll down to add, edit, or delete DNS rewrites and persistent clients.
 
 ### Docker API
 
@@ -110,7 +117,9 @@ Premium is currently active for everyone.
 
 Premium unlocks custom terminal shortcuts, Compose and environment editing in Table mode, YAML formatting in Raw mode, adding registries and Git providers in Komodo and Portainer, and SSH host access for Docker API connections, Komodo servers, and Portainer environments. You can still edit Compose and environment files in Raw mode wherever your connection supports it. Built-in terminal shortcuts and standalone SSH connections are available without Premium.
 
-Use **Settings > Credentials** with Premium to reveal or update credentials for each saved service, including SSH host access. When adding a service, choose an authentication method and enter the endpoint, then use **Use saved credentials** if a compatible credential is available. Stacks verifies the connection before saving.
+With Premium, **Settings > Credentials** lists credentials for services and SSH hosts alongside entries you add yourself. Use **Add Credentials** to save a **Username & Password**, **Key & Secret**, or **Username & Private Key**. Paste the private key or tap the **Choose Key File** upload icon next to the eye to import it. Enter a passphrase if the key requires one.
+
+Tap **Select Credentials** below the authentication fields to use an existing entry. The button appears when a credential matches the selected authentication type. Tap **Save Credentials** to name and store the credentials you entered. Stacks verifies the connection when you tap **Connect**. Saved credentials stay on the device and are excluded from settings backups. To replace the credentials for a service, open its three-dot menu and choose **Edit Credentials**.
 
 With Premium, use **Settings > Show Service Logos** to display provider logos. Free accounts use generic service icons.
 
@@ -143,6 +152,13 @@ In the Compose table, tap the pencil beside a key to rename it. For service, net
 4. Enter the email and password for your NPMplus local account. Tap **Connect**, then enter your two-factor code if prompted.
 5. To reconnect after the session expires, tap **Sign in** in the workspace or use the pencil on the service card.
 
+### Connecting AdGuard Home
+
+1. Tap **+** and choose **AdGuard Home**.
+2. Enter a **Server Alias** and the URL of your AdGuard Home admin interface, such as `https://adguard.example.com`. For a self-signed HTTPS certificate, enter its verified SHA-256 fingerprint.
+3. Enter your AdGuard Home username and password or select a saved username and password. Tap **Connect**.
+4. Open **Statistics** to view DNS activity or **Settings** to manage the server. Pull down in either tab to refresh.
+
 ### Connecting Docker API
 
 1. Make sure your phone can reach the Docker API over a trusted network, VPN, or secured reverse proxy. Use TLS and authentication over untrusted networks.
@@ -164,6 +180,10 @@ In the Compose table, tap the pencil beside a key to rename it. For service, net
 5. Tap **Save Host Access**. The SSH account needs to reach the same Docker engine as your API connection and have access to the project files.
 
 Host access is part of that Docker service on the dashboard. To change it, choose **Edit SSH Host** on the server card or **Edit Host Access** in the three-dot menu. The server card also offers **Host Terminal** after setup. If you change the Docker API endpoint, set up host access again for the new engine.
+
+#### Adding SSH Host Access to a Komodo Server or Portainer Environment
+
+On the **Servers** tab, tap **Add SSH Host** and enter the SSH endpoint and authentication details. **Root Directory** is optional. Verify the host key and tap **Save Host Access**.
 
 ### Connecting SSH
 

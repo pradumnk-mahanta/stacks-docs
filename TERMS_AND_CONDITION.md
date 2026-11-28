@@ -11,7 +11,7 @@ By downloading, installing, or using Stacks, you agree to be bound by these Term
 
 ### 1. Nature of the Application
 
-* **Infrastructure Client Utility:** Stacks is a native Android client application designed to interface with user-supplied container and server management infrastructure (such as Komodo, Portainer, Docker, and NPMplus).
+* **Infrastructure Client Utility:** Stacks is a native Android client application designed to interface with user-supplied container and server management infrastructure (such as Komodo, Portainer, Docker, NPMplus, and AdGuard Home).
 * **No Cloud Hosting Provided:** Stacks does **NOT** provide, host, or operate any servers, containers, compute resources, or backend infrastructure. You are solely responsible for provisioning, operating, maintaining, and securing your own server environments and container deployments.
 * **Direct Connections:** Infrastructure requests go directly from your Android device to the endpoints you configure.
 * **Premium Access:** Google Play handles purchases for Stacks. The purchase screen shows the applicable price and renewal terms. Manage or cancel recurring subscriptions through Google Play. The Lifetime product is a one-time purchase.
@@ -29,7 +29,7 @@ By downloading, installing, or using Stacks, you agree to be bound by these Term
 ### 3. Intellectual Property
 
 * The Stacks name, logo geometry, branding, and application codebase are the intellectual property of the developer and respective open-source contributors, subject to the applicable project license.
-* Third-party trademarks, provider names, and logos (Komodo, Portainer, Docker, NPMplus) belong to their respective copyright and trademark holders. Reference to them does not imply affiliation or endorsement.
+* Third-party trademarks, provider names, and logos (Komodo, Portainer, Docker, NPMplus, AdGuard Home) belong to their respective copyright and trademark holders. Reference to them does not imply affiliation or endorsement.
 
 ---
 

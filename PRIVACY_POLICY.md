@@ -9,7 +9,7 @@ Stacks ("we," "our," or "us"), developed by **Pradumn Mahanta** (Application ID:
 
 ### 1. Overview & Core Philosophy
 
-Stacks is a native Android management utility for self-hosted container infrastructure (including Komodo, Portainer, Docker API, SSH, and NPMplus connections). Our core privacy philosophy is simple: **we do not collect, harvest, store, transmit, or sell your personal information or telemetry.** Your data, endpoints, server configurations, and credentials remain entirely on your device and your private infrastructure.
+Stacks is a native Android management utility for self-hosted container infrastructure (including Komodo, Portainer, Docker API, SSH, NPMplus, and AdGuard Home connections). Our core privacy philosophy is simple: **we do not collect, harvest, store, transmit, or sell your personal information or telemetry.** Your data, endpoints, server configurations, and credentials remain entirely on your device and your private infrastructure.
 
 ---
 
@@ -26,7 +26,7 @@ Stacks is a native Android management utility for self-hosted container infrastr
 All configurations and settings are stored strictly **locally on your device** in app-private storage:
 
 * **Configured Service Endpoints:** Server URLs and aliases you configure are stored locally to allow connecting to your instances.
-* **Authentication Credentials:** Usernames, session tokens, API credentials, and SSH passwords, private keys, and passphrases are stored in encrypted app-private files using AES-GCM encryption backed by the hardware-isolated Android Keystore. Passwords are never saved in plaintext.
+* **Authentication Credentials:** Usernames, saved passwords, session tokens, API credentials, SSH private keys, and passphrases are stored in encrypted app-private files using AES-GCM encryption backed by the hardware-isolated Android Keystore. Passwords are never saved in plaintext.
 * **Cached Inventory:** Basic server and stack structures are cached locally on-device to enable fast startup and background refreshing without blank states.
 * **User Preferences:** Appearance preferences (Light or Dark mode), service logo display toggles, and layout settings are stored locally.
 
