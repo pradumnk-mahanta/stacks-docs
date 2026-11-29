@@ -4,6 +4,12 @@ All notable changes and releases for Stacks are documented here. Stacks is distr
 
 ---
 
+## [0.1.4] - 2026-11-29
+
+* Bug Fixes & Optimizations
+
+---
+
 ## [0.1.3] - 2026-11-29
 
 * Updated AdGuardHome Service
