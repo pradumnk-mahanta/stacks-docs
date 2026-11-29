@@ -57,6 +57,7 @@ Pick a server to see its CPU, memory, storage, tags, and stacks. You can create 
 - Start, restart, or stop a stack, check for image updates, or deploy it. Choose **Destroy** to take a stack down and keep its Komodo record, or **Delete Stack** to remove the record.
 - Start, stop, or restart a container, read its logs, or open `sh`, `bash`, or an attach session.
 - Review operation history, run configured procedures and actions, manage Git provider and registry accounts, and browse or prune host images.
+- Use **Search stacks**, **Server**, and **Tag** on the Stacks tab to narrow the list.
 
 ### Portainer
 
@@ -66,6 +67,7 @@ Pick an environment to see its stacks and available CPU, memory, and container i
 - On a Git-backed stack, tap refresh in **Compose** to compare the main file with the deployed copy. The read-only preview lets you see what’s upstream without redeploying. Older private repositories may ask for Git credentials for that check.
 - Use **Pull Image & Redeploy** to pull images and recreate services, or **Delete Stack** to remove a stack.
 - Start, stop, or restart containers, open their logs or terminals, view Docker events, manage registries and Git credentials, and browse or prune images.
+- Search stacks and environments on their tabs. Environment cards show the snapshot time when Portainer provides it. In the Git redeploy confirmation, clear **Pull latest images** to redeploy without requesting an image pull.
 
 ### NPMplus
 
@@ -75,11 +77,14 @@ Pick an environment to see its stacks and available CPU, memory, and container i
 
 Pull down in any NPMplus tab to refresh.
 
+- Use **Enable Host** or **Disable Host** on a proxy card. The Certificates tab puts the soonest expiry first. If a new PEM upload fails after creating the certificate, Stacks opens that entry for replacement when NPMplus returns it.
+
 ### AdGuard Home
 
-- **Statistics** shows aggregate DNS query, filtering, and protection totals alongside average processing time.
+- **Statistics** shows DNS totals and average processing time. **Top Clients** and **Top Blocked Domains** show up to five entries each. Tap a ranking header's arrow to collapse or expand it.
 - **Settings > General** shows DNS protection and lets you toggle it or clear the DNS cache. **DNS Settings** lists the full upstream addresses. Tap **Edit** to add, edit, or remove individual upstream servers and change DNSSEC.
-- **Settings > Filter Settings** lets you enable filtering, choose the update interval, manage blocklists and allowlists, and edit custom rules. Scroll down to add, edit, or delete DNS rewrites and persistent clients.
+- **Settings > Filter Settings** lets you enable filtering, choose the update interval, manage blocklists and allowlists, and edit custom rules one per line. The editor scrolls within the dialog and flags large drafts. Scroll down to add, edit, or delete DNS rewrites and persistent clients.
+- Open **Query Log** to see recent DNS requests. Enter a domain or client IP and tap **Search**. Use **Newer** or **Older** to move between pages, or pull down to return to the latest results for your search. Query cards show the filtering outcome, response status, upstream, and latency when available.
 
 ### Docker API
 
@@ -88,6 +93,8 @@ Open an engine to see its capacity, recent events, Compose projects, standalone 
 If you want to edit a project’s Compose or environment files, use **Add Host Access** to connect over SSH. Once it’s set up, open the project’s **Compose** or **Environment** tab to edit existing files. Save your changes, then use **Redeploy** or **Pull Image & Redeploy** when you’re ready. The terminal icon in the Docker service’s title bar opens a shell on the host.
 
 **Pull Images & Restart** downloads images and restarts the running containers with their existing configuration and images. Use a Compose redeploy to apply a new image or a saved Compose change.
+
+- Open **Images > Pull Image** to download an image by registry reference. Container cards show published ports and health when the engine reports them.
 
 ### SSH Connection
 
@@ -99,13 +106,17 @@ Your SSH account needs permission to run Docker and Docker Compose v2. File edit
 
 For both Docker API and SSH, **Delete Stack** removes the project’s containers and networks, even if its Compose file is missing. Stacks keeps volumes and images. If the files are accessible over SSH, you can also choose to delete the Compose and environment files listed in the confirmation. The files are kept by default.
 
+- Container cards show published ports and health when available. When changing the project root, **Verify and save** checks the directory on the SSH host.
+
 ### Across the App
 
 - Hold and drag a service card to move it. Stacks remembers the order and keeps your place in service lists as you browse.
-- Tap or swipe between service tabs. Pull down to refresh while the last known status stays visible. If Stacks is still waiting for the first status result, the card shows **Checking**.
+- Tap or swipe between service tabs. Pull down to refresh while the last known status stays visible. If Stacks is still waiting for the first status result, the card shows **Checking**. An amber **Offline** badge identifies unavailable connections.
 - Container logs refresh every five seconds. You can also refresh them yourself and choose to see the last 100, 500, or 1,000 lines.
 - To change your terminal shortcuts, open **Settings > Quick Commands** or scroll to the end of the terminal shortcuts and tap the pencil. Put one command on each line and tap **Save**. Tap a shortcut in the terminal to run it.
-- In **Settings**, pick Light or Dark mode or export and import a JSON settings backup. Check **About** for your app version, **Credits** for project links, and **Feedback & Support** to report a problem or suggest a feature.
+- In **Settings**, pick Light or Dark mode. Under **Settings Backup**, tap **Export** and choose **Plain JSON** or **Password-protected**. **Import** opens either format and asks for the password when needed. Check **About** for your app version, **Credits** for project links, and **Feedback & Support** to report a problem or suggest a feature.
+- In **Logs**, use **Find in logs** below the output and **Previous** or **Next** to jump between text matches. Use the controls above the output to toggle **Timestamps** or choose 100, 500, or 1000 lines. Logs refresh while the screen is active and stay in place when you scroll back to read older output.
+- Logs and Terminal show ANSI colors and text styles when the server sends them. In a shell session, use the arrow icons at the start of the quick-command row or the keyboard arrow keys to recall commands. The title bar has **Text size** and **Clear output** actions. Stacks reports the visible rows and columns to the session when the terminal area or text size changes.
 
 ### SSH host access for Komodo and Portainer
 
@@ -119,11 +130,13 @@ Premium unlocks custom terminal shortcuts, Compose and environment editing in Ta
 
 With Premium, **Settings > Credentials** lists credentials for services and SSH hosts alongside entries you add yourself. Use **Add Credentials** to save a **Username & Password**, **Key & Secret**, or **Username & Private Key**. Paste the private key or tap the **Choose Key File** upload icon next to the eye to import it. Enter a passphrase if the key requires one.
 
-Tap **Select Credentials** below the authentication fields to use an existing entry. The button appears when a credential matches the selected authentication type. Tap **Save Credentials** to name and store the credentials you entered. Stacks verifies the connection when you tap **Connect**. Saved credentials stay on the device and are excluded from settings backups. To replace the credentials for a service, open its three-dot menu and choose **Edit Credentials**.
+Tap the service or host count on a credential to see which connections use it. Use **Edit** to change its name. **Delete** is available when the count is zero.
+
+Tap **Select Credentials** below the authentication fields to use an existing entry. The button appears when a credential matches the selected authentication type. **Save Credentials** appears for credential values that are new to Stacks. Stacks verifies the connection when you tap **Connect**. Saved credentials stay on the device and are excluded from settings backups. To replace the credentials for a service, open its three-dot menu and choose **Edit Credentials**.
 
 With Premium, use **Settings > Show Service Logos** to display provider logos. Free accounts use generic service icons.
 
-In the Compose table, tap the pencil beside a key to rename it. For service, network, and named volume names, Stacks previews the references it can update in the current file before you apply the change.
+In the Compose table, tap **+** beside a collection to add an entry. Tap the value pencil and choose **Delete** to remove an eligible entry. To expose a port, tap **+** on the `expose` row to create the list, then tap **+** on the section header to add a port. Optional **restart** and **healthcheck** settings have their own add shortcuts. Changes remain in the draft until you save. Tap the pencil beside a key to rename it. For service, network, and named volume names, Stacks previews the references it can update in the current file before you apply the change.
 
 ## Service Setup Guides
 
