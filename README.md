@@ -60,9 +60,11 @@ The terminal in the service title bar opens a shell on the host. A terminal on a
 ### Connecting NPMplus
 
 1. Enter an alias and the **HTTPS URL of the admin interface**, such as `https://192.168.1.100:81`. Verify the fingerprint if it uses a self-signed certificate.
-2. Enter your NPMplus email and password. Tap **Connect** and enter your two-factor code if prompted.
+2. Enter your NPMplus email and password. To let Stacks reconnect when the session expires, tap **Save Credentials** before connecting, or use **Select Credentials** to choose an existing password. Tap **Connect** and enter your two-factor code if prompted.
 
-Open **Hosts** to add a proxy host, set its destination and certificate, or switch it on or off. **Certificates** lists the soonest expiry first. You can issue or renew a Let’s Encrypt certificate with HTTP validation, or upload a custom certificate’s full PEM chain and matching private key. If an upload is interrupted after the entry is created, choose **Replace** on its recovery card. Sign back into the same account first if the session has expired. Under **Settings → Default Unknown Host**, choose what visitors see for an unmatched domain.
+When the session expires, Stacks uses the password linked to this connection to sign in again. If the password is unavailable, is rejected, or the server asks for a new two-factor code, tap **Sign In** in the service to reconnect.
+
+Open **Hosts** to add a proxy host, set its destination and certificate, or switch it on or off. **Certificates** lists the soonest expiry first. You can issue or renew a Let’s Encrypt certificate with HTTP validation, or upload a custom certificate’s full PEM chain and matching private key. If an upload is interrupted after the entry is created, choose **Replace** on its recovery card. Under **Settings → Default Unknown Host**, choose what visitors see for an unmatched domain.
 
 ### Connecting AdGuard Home
 

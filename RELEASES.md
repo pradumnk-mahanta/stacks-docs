@@ -4,6 +4,12 @@ All notable changes and releases for Stacks are documented here. Stacks is distr
 
 ---
 
+## [0.1.5] - 2026-11-30
+
+* Optimizations & Bug Fixes
+
+---
+
 ## [0.1.4] - 2026-11-29
 
 * Bug Fixes & Optimizations
