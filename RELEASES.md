@@ -4,6 +4,13 @@ All notable changes and releases for Stacks are documented here. Stacks is distr
 
 ---
 
+## [0.1.6] - 2026-12-05
+
+* Optimizations & Bug Fixes
+* Updated Foreground Error for Terminal
+
+---
+
 ## [0.1.5] - 2026-11-30
 
 * Optimizations & Bug Fixes
